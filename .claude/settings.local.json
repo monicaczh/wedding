@@ -12,7 +12,9 @@
       "Bash(git push *)",
       "Bash(git credential-manager *)",
       "Bash(cmd /c \"git credential-manager configure && git push -u origin master\")",
-      "Bash(git credential *)"
+      "Bash(git credential *)",
+      "Bash(git commit *)",
+      "Bash(git branch *)"
     ]
   }
 }
