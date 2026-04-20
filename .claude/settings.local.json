@@ -19,7 +19,9 @@
       "Bash(mv \"骨灰盒.jpg\" \"img-a4.jpg\")",
       "Bash(mv \"离合.jpg\" \"img-a3.jpg\")",
       "Bash(mv \"磨合.jpg\" \"img-a2.jpg\")",
-      "Bash(mv \"巧合.jpg\" \"img-a1.jpg\")"
+      "Bash(mv \"巧合.jpg\" \"img-a1.jpg\")",
+      "Bash(ping *)",
+      "Bash(curl *)"
     ]
   }
 }

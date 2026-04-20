@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>张泽森 & 崔志辉 | 婚礼邀请（优化版）</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+  <!-- 引入国内高速 CDN 的开源书法/艺术字体 (加载极快) -->
+  <link rel="stylesheet" href="https://cdn.staticfile.net/lxgw-wenkai-screen-webfont/1.7.0/style.css">
+  <link href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       Reset & Variables
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0e8;
+      --bg-warm: #ede5d6;
+      --bg-deep: #e3d9c8;
+      --fg: #2d2016;
+      --fg-light: #4a3c2e;
+      --fg-muted: #8a7b6a;
+      --accent: #7a8c6e;
+      --accent-warm: #b08968;
+      --gold: #c4a882;
+      --border: #d4c9b8;
+      /* 使用fonts.html中的终极优化版楷体 */
+      --font-chinese: 'STKaiti', '华文楷体', 'KaiTi', '楷体', 'KaiTi_GB2312', 'BiauKai', 'FZKai-Z03', serif;
+      --font-art: 'ZCOOL XiaoWei', serif;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-serif);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ===========================
+       Splash / Entry Screen
+    =========================== */
+    .splash {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      cursor: pointer;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-leaf-top, .splash-leaf-bottom {
+      position: absolute;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .splash-leaf-top { top: 8%; left: 50%; transform: translateX(-50%); }
+    .splash-leaf-bottom { bottom: 8%; left: 50%; transform: translateX(-50%); }
+
+    .splash-label {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .splash-names {
+      font-family: var(--font-chinese);
+      font-size: clamp(2.2rem, 9vw, 3.5rem);
+      color: var(--fg);
+      letter-spacing: 0.2em;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .splash-names .amp {
+      font-family: var(--font-art);
+      color: var(--accent);
+      font-size: 0.7em;
+      display: inline-block;
+      margin: 0 0.15em;
+      vertical-align: middle;
+    }
+
+    .splash-date {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.25em;
+      margin-top: 2rem;
+    }
+
+    .splash-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--border);
+      margin: 2.5rem auto;
+    }
+
+    .splash-hint {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.3em;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    /* ===========================
+       Music Button
+    =========================== */
+    .music-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.92);
+    }
+
+    .music-btn .bar {
+      display: inline-block;
+      width: 2px;
+      height: 10px;
+      background: var(--fg-muted);
+      margin: 0 1.5px;
+      border-radius: 1px;
+      transition: height 0.3s ease;
+    }
+
+    .music-btn.playing .bar:nth-child(1) { animation: bar1 0.8s ease-in-out infinite; }
+    .music-btn.playing .bar:nth-child(2) { animation: bar2 0.8s ease-in-out infinite 0.1s; }
+    .music-btn.playing .bar:nth-child(3) { animation: bar3 0.8s ease-in-out infinite 0.2s; }
+    .music-btn.playing .bar:nth-child(4) { animation: bar4 0.8s ease-in-out infinite 0.15s; }
+
+    .music-btn:not(.playing) .bar { height: 3px; }
+
+    /* ===========================
+       Section Base
+    =========================== */
+    .section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* ===========================
+       1. Cover
+    =========================== */
+    .cover {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 4rem 2rem;
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 15%, rgba(122, 140, 110, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 85%, rgba(176, 137, 104, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(196, 168, 130, 0.03) 0%, transparent 70%);
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-top-label {
+      font-family: var(--font-serif);
+      font-size: 0.65rem;
+      letter-spacing: 0.6em;
+      color: var(--fg-muted);
+      margin-bottom: 3rem;
+    }
+
+    .cover-names {
+      font-family: var(--font-chinese);
+      font-size: clamp(3rem, 12vw, 5rem);
+      color: var(--fg);
+      line-height: 1.3;
+    }
+
+    .cover-names .amp {
+      font-family: var(--font-art);
+      color: var(--accent);
+      font-size: 0.5em;
+      display: block;
+      margin: 0.3rem 0;
+    }
+
+    .cover-line {
+      width: 60px;
+      height: 1px;
+      background: var(--border);
+      margin: 2.5rem auto;
+    }
+
+    .cover-info {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.2em;
+      line-height: 2;
+    }
+
+    .cover-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .cover-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--fg-muted), transparent);
+      margin: 0.6rem auto 0;
+      animation: scrollPulse 2.5s ease-in-out infinite;
+    }
+
+    /* ===========================
+       2. Love Story (使用优化版楷体)
+    =========================== */
+    .love-story {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: var(--bg-warm);
+    }
+
+    .story-label {
+      font-family: var(--font-serif);
+      font-size: 0.65rem;
+      letter-spacing: 0.6em;
+      color: var(--fg-muted);
+      margin-bottom: 3rem;
+    }
+
+    .story-number {
+      font-family: var(--font-chinese);
+      font-size: clamp(4rem, 15vw, 7rem);
+      color: var(--bg);
+      -webkit-text-stroke: 1px var(--border);
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+    }
+
+    .story-text {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      color: var(--fg);
+      line-height: 2;
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-text em {
+      font-style: normal;
+      display: block;
+    }
+
+    .story-sub {
+      font-family: var(--font-art);
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+      margin-top: 3rem;
+      letter-spacing: 0.15em;
+    }
+
+    .story-deco {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 2rem auto;
+    }
+
+    /* ===========================
+       3-7. Photo Sections
+    =========================== */
+    .photo-hero {
+      position: relative;
+      width: 100%;
+      padding: 0.25rem 0;
+      background: var(--bg);
+    }
+
+    .photo-hero-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .photo-hero-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.08) contrast(1.02) saturate(0.95) brightness(1);
+    }
+
+    .photo-hero-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, transparent 30%),
+        linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .photo-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1rem 1rem;
+      z-index: 2;
+    }
+
+    .photo-theme {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.2rem, 4vw, 2.8rem);
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+      line-height: 1.2;
+    }
+
+    .photo-caption {
+      font-family: var(--font-art);
+      font-size: clamp(0.6rem, 2vw, 0.9rem);
+      color: rgba(255,255,255,0.85);
+      margin-top: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* 主图位置调整样式 */
+    .img-coincidence { object-position: 50% 70%; }
+    .img-adjustment { object-position: 50% 50%; }
+    .img-parting { object-position: 50% 50%; }
+    .img-eternal { object-position: 50% 50%; }
+    .img-scale { object-position: 50% 50%; }
+
+    /* ===========================
+       8. Gallery
+    =========================== */
+    .gallery {
+      padding: 4rem 1rem;
+      background: var(--bg);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .gallery-title {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      color: var(--fg);
+    }
+
+    .gallery-sub {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--fg-muted);
+      margin-top: 0.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:active img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-item.tall img {
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+
+    .gallery-item.wide img {
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    .gallery-item.square img {
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+
+    /* Gallery图片位置调整样式 */
+    .gallery-img-1 { object-position: 50% 30%; }
+    .gallery-img-2 { object-position: 95% 50%; }
+    .gallery-img-3 { object-position: 50% 50%; }
+    .gallery-img-4 { object-position: 50% 20%; }
+    .gallery-img-5 { object-position: 50% 50%; }
+    .gallery-img-6 { object-position: 80% 50%; }
+    .gallery-img-7 { object-position: 50% 50%; }
+    .gallery-img-8 { object-position: 50% 50%; }
+    .gallery-img-9 { object-position: 50% 50%; }
+    .gallery-img-10 { object-position: 50% 90%; }
+    .gallery-img-11 { object-position: 50% 50%; }
+    .gallery-img-12 { object-position: 50% 50%; }
+    .gallery-img-13 { object-position: 50% 50%; }
+    .gallery-img-14 { object-position: 50% 50%; }
+    .gallery-img-15 { object-position: 50% 50%; }
+    .gallery-img-16 { object-position: 80% 50%; }
+
+    /* ===========================
+       9. Wedding Info
+    =========================== */
+    .wedding-info {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: var(--bg-warm);
+    }
+
+    .info-label {
+      font-family: var(--font-serif);
+      font-size: 0.65rem;
+      letter-spacing: 0.6em;
+      color: var(--fg-muted);
+      margin-bottom: 2rem;
+    }
+
+    .info-countdown {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-countdown strong {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .info-date {
+      font-family: var(--font-chinese);
+      font-size: clamp(2rem, 8vw, 3rem);
+      color: var(--fg);
+      line-height: 1.3;
+    }
+
+    .info-time {
+      font-family: var(--font-art);
+      font-size: 1.1rem;
+      color: var(--accent-warm);
+      margin-top: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .info-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.5rem auto;
+      max-width: 200px;
+    }
+
+    .info-divider::before, .info-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .info-divider span {
+      color: var(--border);
+      font-size: 0.6rem;
+    }
+
+    .info-venue-name {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      color: var(--fg);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-venue-address {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      line-height: 1.8;
+    }
+
+    .info-couple {
+      margin-top: 2.5rem;
+    }
+
+    .info-couple-names {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      color: var(--fg);
+    }
+
+    .info-couple-names .amp {
+      font-family: var(--font-art);
+      color: var(--accent);
+      font-size: 0.6em;
+      display: inline-block;
+      margin: 0 0.2em;
+      vertical-align: middle;
+    }
+
+    .info-couple-label {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.2em;
+      margin-top: 0.8rem;
+    }
+
+    /* ===========================
+       10. Closing
+    =========================== */
+    .closing {
+      min-height: 70vh;
+      min-height: 70dvh;
+      padding: 5rem 2rem;
+      text-align: center;
+      background: var(--fg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .closing-text {
+      font-family: var(--font-chinese);
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      color: var(--bg);
+      line-height: 1.8;
+    }
+
+    .closing-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(245, 240, 232, 0.2);
+      margin: 2rem auto;
+    }
+
+    .closing-names {
+      font-family: var(--font-art);
+      font-size: 0.85rem;
+      color: rgba(245, 240, 232, 0.5);
+      letter-spacing: 0.15em;
+    }
+
+    .closing-year {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      color: rgba(245, 240, 232, 0.3);
+      letter-spacing: 0.4em;
+      margin-top: 3rem;
+    }
+
+    /* ===========================
+       SVG Leaf Decorations
+    =========================== */
+    .deco-leaf {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    /* ===========================
+       Scroll Animations
+    =========================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up.visible:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up.visible:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up.visible:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ===========================
+       Keyframe Animations
+    =========================== */
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 0.7; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    @keyframes bar1 { 0%,100%{height:3px} 50%{height:12px} }
+    @keyframes bar2 { 0%,100%{height:3px} 50%{height:16px} }
+    @keyframes bar3 { 0%,100%{height:3px} 50%{height:10px} }
+    @keyframes bar4 { 0%,100%{height:3px} 50%{height:14px} }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===========================
+       Responsive
+    =========================== */
+    @media (min-width: 768px) {
+      .gallery-grid {
+        max-width: 700px;
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        max-width: 900px;
+        gap: 10px;
+      }
+      .gallery-item.full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* ===========================
+       Print
+    =========================== */
+    @media print {
+      .splash, .music-btn, .cover-scroll { display: none !important; }
+      .section { min-height: auto !important; page-break-after: always; }
+      .photo-hero { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       Splash Screen
+  =========================== -->
+  <div class="splash" id="splash">
+    <svg class="splash-leaf-top" width="120" height="60" viewBox="0 0 120 60" fill="none">
+      <path d="M60 0C60 0 80 20 60 40C40 20 60 0 60 0Z" fill="#7a8c6e"/>
+      <path d="M60 10v30M50 25c5 0 10-3 10-8M60 30c5 0 10-3 10-8" stroke="#7a8c6e" stroke-width="0.5" fill="none"/>
+    </svg>
+    <div class="splash-label">WEDDING INVITATION</div>
+    <div class="splash-names">
+      张泽森 <span class="amp">&</span> 崔志辉
+    </div>
+    <div class="splash-date">2026 . 05 . 03</div>
+    <div class="splash-divider"></div>
+    <div class="splash-hint">轻触屏幕 · 开启邀请</div>
+    <svg class="splash-leaf-bottom" width="120" height="60" viewBox="0 0 120 60" fill="none" style="transform: rotate(180deg);">
+      <path d="M60 0C60 0 80 20 60 40C40 20 60 0 60 0Z" fill="#7a8c6e"/>
+      <path d="M60 10v30M50 25c5 0 10-3 10-8M60 30c5 0 10-3 10-8" stroke="#7a8c6e" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Music Button -->
+  <button class="music-btn" id="musicBtn" aria-label="音乐开关">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./sucai/aidelizan.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===========================
+       1. Cover
+  =========================== -->
+  <section class="section cover" id="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-content fade-up">
+      <div class="cover-top-label">SAVE THE DATE</div>
+      <div class="cover-names">
+        张泽森
+        <span class="amp">&</span>
+        崔志辉
+      </div>
+      <div class="cover-line"></div>
+      <div class="cover-info">
+        2026年5月3日<br>
+        乐昌 · 李福记酒楼
+      </div>
+    </div>
+    <div class="cover-scroll">
+      <div class="cover-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       2. Love Story (使用优化版楷体)
+  =========================== -->
+  <section class="section love-story">
+    <div class="story-number">九</div>
+    <div class="fade-up" style="position:relative; z-index:2;">
+      <div class="story-label">· 我们的爱情 ·</div>
+      <div class="story-text">
+        <em>致我们的九年</em>
+        <em>吵吵闹闹</em>
+        <em>山海时差</em>
+        <em>奔奔波波</em>
+      </div>
+      <div class="story-deco"></div>
+      <div class="story-sub">从相遇，到相守</div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       3. Photo: 巧合 (Coincidence)
+  =========================== -->
+  <div class="photo-hero section">
+    <div class="photo-hero-inner">
+      <img src="./sucai/main/img-a1.jpg" alt="img-a1" class="img-coincidence" loading="lazy">
+      <div class="photo-info fade-up">
+        <div class="photo-theme">巧合</div>
+        <div class="photo-caption">人海茫茫，偏偏是你</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       4. Photo: 磨合 (Adjustment)
+  =========================== -->
+  <div class="photo-hero section">
+    <div class="photo-hero-inner">
+      <img src="./sucai/main/img-a2.jpg" alt="img-a2" class="img-adjustment" loading="lazy">
+      <div class="photo-info fade-up">
+        <div class="photo-theme">磨合</div>
+        <div class="photo-caption">我们绕着彼此，从未停下</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       5. Photo: 离合 (Parting & Reunion)
+  =========================== -->
+  <div class="photo-hero section">
+    <div class="photo-hero-inner">
+      <img src="./sucai/main/img-a3.jpg" alt="img-a3" class="img-parting" loading="lazy">
+      <div class="photo-info fade-up">
+        <div class="photo-theme">离合</div>
+        <div class="photo-caption">聚散之间，心意不改</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       6. Photo: 骨灰盒 (Eternal)
+  =========================== -->
+  <div class="photo-hero section">
+    <div class="photo-hero-inner">
+      <img src="./sucai/main/img-a4.jpg" alt="img-a4" class="img-eternal" loading="lazy">
+      <div class="photo-info fade-up">
+        <div class="photo-theme">契合</div>
+        <div class="photo-caption">生死契阔，与子成说</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       7. Photo: 尺度 (Scale)
+  =========================== -->
+  <div class="photo-hero section">
+    <div class="photo-hero-inner">
+      <img src="./sucai/main/img-a5.jpg" alt="img-a5" class="img-scale" loading="lazy">
+      <div class="photo-info fade-up">
+        <div class="photo-theme">尺度</div>
+        <div class="photo-caption">以你为圆心，此生为半径</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       8. Photo Gallery
+  =========================== -->
+  <section class="section gallery" id="gallery">
+    <div class="gallery-header fade-up">
+      <div class="gallery-title">我们的时光</div>
+      <div class="gallery-sub">MOMENTS OF US</div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item full wide"><img src="./sucai/1.jpg" alt="" class="gallery-img-1" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/2.jpg" alt="" class="gallery-img-2" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/3.jpg" alt="" class="gallery-img-3" loading="lazy"></div>
+      <div class="gallery-item full tall"><img src="./sucai/9.jpg" alt="" class="gallery-img-9" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/5.jpg" alt="" class="gallery-img-5" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/6.jpg" alt="" class="gallery-img-6" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/7.jpg" alt="" class="gallery-img-7" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/8.jpg" alt="" class="gallery-img-8" loading="lazy"></div>
+      <div class="gallery-item full wide"><img src="./sucai/4.jpg" alt="" class="gallery-img-4" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/12.jpg" alt="" class="gallery-img-12" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/10.jpg" alt="" class="gallery-img-10" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/11.jpg" alt="" class="gallery-img-11" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/13.jpg" alt="" class="gallery-img-13" loading="lazy"></div>
+      <div class="gallery-item full wide"><img src="./sucai/14.jpg" alt="" class="gallery-img-14" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/15.jpg" alt="" class="gallery-img-15" loading="lazy"></div>
+      <div class="gallery-item square"><img src="./sucai/16.jpg" alt="" class="gallery-img-16" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       9. Wedding Info
+  =========================== -->
+  <section class="section wedding-info" id="weddingInfo">
+    <div class="fade-up">
+      <div class="info-label">· 婚礼信息 ·</div>
+      <div class="info-countdown" id="countdown"></div>
+      <div class="info-date">2026年5月3日</div>
+      <div class="info-time">17:30 晚宴</div>
+
+      <div class="info-divider"><span>◆</span></div>
+
+      <div class="info-venue-name">乐昌·李福记酒楼</div>
+      <div class="info-venue-address">
+         福1，2，3房
+      </div>
+
+      <div class="info-divider"><span>◆</span></div>
+
+      <div class="info-couple">
+        <div class="info-couple-names">
+          张泽森 <span class="amp">&</span> 崔志辉
+        </div>
+        <div class="info-couple-label">敬邀您的莅临</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       10. Closing
+  =========================== -->
+  <section class="section closing">
+    <div class="fade-up">
+      <div class="closing-text">
+        期待与你<br>共赴这场关于爱的盛宴
+      </div>
+      <div class="closing-divider"></div>
+      <div class="closing-names">张泽森 & 崔志辉</div>
+      <div class="closing-year">MMXXVI · V · III</div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       JavaScript
+  =========================== -->
+  <script>
+    (() => {
+      // --- Splash & Music ---
+      const splash = document.getElementById('splash');
+      const musicBtn = document.getElementById('musicBtn');
+      const bgMusic = document.getElementById('bgMusic');
+      let musicPlaying = false;
+
+      function startExperience() {
+        splash.classList.add('hidden');
+        musicBtn.style.display = 'flex';
+        bgMusic.volume = 0.4;
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          // Autoplay blocked - user can toggle manually
+        });
+      }
+
+      splash.addEventListener('click', startExperience);
+      splash.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        startExperience();
+      });
+
+      musicBtn.addEventListener('click', () => {
+        if (musicPlaying) {
+          bgMusic.pause();
+          musicPlaying = false;
+          musicBtn.classList.remove('playing');
+        } else {
+          bgMusic.play().then(() => {
+            musicPlaying = true;
+            musicBtn.classList.add('playing');
+          }).catch(() => {});
+        }
+      });
+
+      // --- Scroll Animations ---
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+      // --- Countdown ---
+      function updateCountdown() {
+        const wedding = new Date('2026-05-03T17:30:00+08:00');
+        const now = new Date();
+        const diff = wedding - now;
+
+        if (diff <= 0) {
+          document.getElementById('countdown').innerHTML = '婚礼正在进行中';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+        document.getElementById('countdown').innerHTML =
+          `距离婚礼还有 <strong>${days}</strong> 天 <strong>${hours}</strong> 小时`;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+
+      // --- Smooth entry animation ---
+      document.querySelectorAll('.cover-content .cover-top-label, .cover-content .cover-names, .cover-content .cover-line, .cover-content .cover-info').forEach((el, i) => {
+        el.style.animation = `fadeIn 1s ease ${0.3 + i * 0.2}s both`;
+      });
+    })();
+  </script>
+</body>
+</html>
