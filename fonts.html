@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>请帖字体 10 大方案终极测试</title>
+
+  <!-- 引入国内高速 CDN 的开源书法/艺术字体 (加载极快) -->
+  <link rel="stylesheet" href="https://cdn.staticfile.net/lxgw-wenkai-screen-webfont/1.7.0/style.css">
+  <link href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f5f0e8;
+      color: #3e2f24;
+      text-align: center;
+      padding: 20px;
+    }
+    .test-box {
+      margin: 20px auto;
+      padding: 25px 20px;
+      border: 1px dashed #c4a882;
+      border-radius: 10px;
+      max-width: 400px;
+      background: rgba(255,255,255,0.3);
+    }
+    .title {
+      font-size: 13px;
+      color: #8a7b6a;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+      font-family: sans-serif;
+      border-bottom: 1px solid #e3d9c8;
+      padding-bottom: 10px;
+    }
+    .content {
+      font-size: 26px;
+      line-height: 2.2;
+    }
+
+    /* =========================================
+       【系统原生组：秒开，不耗流量】
+    ========================================= */
+
+    /* 方案 1：终极优化版楷体（你最爱的方案一的升级版） */
+    .font-1 { font-family: 'STKaiti', '华文楷体', 'KaiTi', '楷体', 'KaiTi_GB2312', 'BiauKai', 'FZKai-Z03', serif; }
+
+    /* 方案 2：经典宋体（比楷体方正，但非常有传统请帖的正式感，全手机兼容） */
+    .font-2 { font-family: 'Songti SC', 'STSong', '华文宋体', 'SimSun', '宋体', serif; }
+
+    /* 方案 3：华文仿宋（比楷体更纤细，秀气内敛） */
+    .font-3 { font-family: 'STFangsong', '华文仿宋', 'FangSong', '仿宋', serif; }
+
+    /* 方案 4：华文行楷（笔画连绵，非常有写意感，但安卓兼容率较低） */
+    .font-4 { font-family: 'STXingkai', '华文行楷', 'Xingkai SC', cursive; }
+
+
+    /* =========================================
+       【国内高速 Web 字体组：安卓苹果确保一致】
+    ========================================= */
+
+    /* 方案 5：马善政毛笔楷书（非常有气势的手写毛笔字，粗壮有力） */
+    .font-5 { font-family: 'Ma Shan Zheng', cursive; font-size: 30px; }
+
+    /* 方案 6：站酷小薇体（文艺、优雅的艺术衬线体，现代与传统的结合） */
+    .font-6 { font-family: 'ZCOOL XiaoWei', serif; }
+
+    /* 方案 7：霞鹜文楷（我在上个Demo推荐的，字形非常接近系统楷体，保证安卓也能看到） */
+    .font-7 { font-family: 'LXGW WenKai Screen', sans-serif; }
+
+    /* 方案 8：思源宋体（高级印刷感，类似高端杂志的排版字体） */
+    .font-8 { font-family: 'Noto Serif SC', serif; font-weight: 400; }
+
+    /* 方案 9：龙藏体（飘逸的行书，非常有中国风的浪漫气息） */
+    .font-9 { font-family: 'Long Cang', cursive; font-size: 30px; }
+
+    /* 方案 10：钟齐志莽行书（潇洒的手写草书感，适合做大标题） */
+    .font-10 { font-family: 'Zhi Mang Xing', cursive; font-size: 30px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- 系统原生组 -->
+  <div class="test-box">
+    <div class="title">1. 【你的最爱】终极优化版楷体<br><span style="font-size:10px">最大概率触发所有手机隐藏的楷体</span></div>
+    <div class="content font-1">崔志辉&张泽森致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">2. 经典宋体<br><span style="font-size:10px">兼容性最高，端庄古典</span></div>
+    <div class="content font-2">崔志辉 张泽森致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">3. 华文仿宋<br><span style="font-size:10px">更细长清秀</span></div>
+    <div class="content font-3"> 崔志辉 张泽森致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">4. 华文行楷<br><span style="font-size:10px">带笔锋的连笔字（安卓可能失效）</span></div>
+    <div class="content font-4">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <!-- Web 字体组 -->
+  <div class="test-box">
+    <div class="title">5. 马善政毛笔楷书 (网络字体)<br><span style="font-size:10px">有力量的真实毛笔感</span></div>
+    <div class="content font-5">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">6. 站酷小薇体 (网络字体)<br><span style="font-size:10px">文艺、秀气，非常适合轻法式/中式</span></div>
+    <div class="content font-6">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">7. 霞鹜文楷 (网络字体)<br><span style="font-size:10px">最完美的跨平台"伪系统楷体"平替</span></div>
+    <div class="content font-7">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">8. 高级思源宋体 (网络字体)<br><span style="font-size:10px">杂志质感，非常清晰</span></div>
+    <div class="content font-8">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">9. 龙藏体行书 (网络字体)<br><span style="font-size:10px">飘逸飞扬的书法体</span></div>
+    <div class="content font-9">崔志辉 张泽森 致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+  <div class="test-box">
+    <div class="title">10. 钟齐志莽草书 (网络字体)<br><span style="font-size:10px">潇洒不羁，适合点缀</span></div>
+    <div class="content font-10">崔志辉 张泽森致我们的九年<br>吵吵闹闹<br>山海时差</div>
+  </div>
+
+</body>
+</html>
